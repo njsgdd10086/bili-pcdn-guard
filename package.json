@@ -1,0 +1,10 @@
+{
+  "name": "bili-pcdn-guard",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A safe, per-stream PCDN avoider for Bilibili video playback.",
+  "scripts": {
+    "test": "node --test tests/core.test.cjs tests/page-smoke.test.cjs tests/background.test.cjs tests/manifest.test.cjs",
+    "audit": "node tools/audit-live.cjs"
+  }
+}

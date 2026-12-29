@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bili PCDN Guard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="hero">
+      <div class="brand">
+        <img class="brand-logo" src="../icons/icon48.png" width="40" height="40" alt="">
+        <div>
+          <h1>Bili PCDN Guard</h1>
+          <p>普通 CDN 优先 · 无替代时安全兜底</p>
+        </div>
+      </div>
+      <button id="toggle" class="switch" type="button" role="switch" aria-checked="true" aria-label="启用 Bili PCDN Guard" title="关闭插件">
+        <span class="switch-knob"></span>
+      </button>
+    </header>
+
+    <section id="statusCard" class="status-card" data-tone="idle" aria-live="polite">
+      <div class="status-heading">
+        <span class="status-dot" aria-hidden="true"></span>
+        <h2 id="statusTitle">正在检查当前页面…</h2>
+        <span id="statusBadge" class="status-badge">检测中</span>
+      </div>
+      <p id="statusDetail" class="status-detail">正在读取当前标签页的状态。</p>
+    </section>
+
+    <p class="stats-caption">所有 B 站页面累计</p>
+    <section id="stats" class="stats" aria-label="所有 B 站页面累计">
+      <div class="stat stat-good">
+        <strong id="statOptimized">0</strong>
+        <span>条流改用普通 CDN</span>
+      </div>
+      <div class="stat">
+        <strong id="statRemoved">0</strong>
+        <span>个 PCDN 地址已剔除</span>
+      </div>
+      <div class="stat stat-warn">
+        <strong id="statFallback">0</strong>
+        <span>条流保留 PCDN 兜底</span>
+      </div>
+    </section>
+
+    <p id="fallbackNote" class="fallback-note" hidden></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
